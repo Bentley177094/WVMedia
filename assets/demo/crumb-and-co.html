@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crumb &amp; Co. (concept)</title>
+<style>
+:root{--cream:#FBF1E0;--paper:#FFF9EF;--brown:#4B2A14;--crust:#C8793A;--honey:#E8B04B;--line:#EAD9BC}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--brown);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.1;margin:0}
+p{margin:.6em 0}
+header{position:sticky;top:0;z-index:3;background:var(--cream);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.logo{font:700 1.3rem Georgia,serif}.logo span{color:var(--crust)}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav button{font:600 .95rem system-ui,sans-serif;background:none;border:0;color:var(--brown);padding:8px 12px;border-radius:99px;cursor:pointer}
+nav button[aria-current=page]{background:var(--brown);color:var(--cream)}
+nav button.basket{border:1.5px solid var(--brown)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--crust);outline-offset:2px}
+.pg{display:none;padding:0 20px 40px;max-width:900px;margin:0 auto}.pg.on{display:block}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:36px 0}
+.hero h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+.btn{display:inline-block;background:var(--crust);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:700 1rem system-ui,sans-serif;cursor:pointer;margin-top:10px}
+.btn.alt{background:none;color:var(--brown);border:1.5px solid var(--brown);margin-left:6px}
+.art{aspect-ratio:1;border-radius:50% 50% 46% 54%;background:radial-gradient(circle at 35% 30%,#F3C77A,var(--crust) 60%,#9A5326);position:relative;box-shadow:0 20px 40px #4b2a1430}
+.art::before,.art::after{content:"";position:absolute;height:6%;width:34%;border-radius:99px;background:#fff6;transform:rotate(-30deg)}
+.art::before{top:28%;left:22%}.art::after{top:42%;left:38%}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}.fc b{font-family:Georgia,serif;font-size:1.15rem}
+.hours{background:var(--brown);color:var(--cream);border-radius:18px;padding:20px;margin-top:24px}
+.hours p{margin:.2em 0}
+h2{font-size:clamp(1.7rem,5vw,2.3rem);margin:28px 0 8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.item div{flex:1}.item small{display:block;opacity:.75}.item .p{font-weight:700}
+.item button{background:var(--brown);color:var(--cream);border:0;border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+.cart li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.cart{list-style:none;padding:0;margin:8px 0}
+.total{font-weight:800;display:flex;justify-content:space-between;padding:8px 0}
+label{display:grid;gap:4px;font-weight:600;margin-top:10px}
+input,select{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--brown)}
+#msg{font-weight:600;color:var(--crust)}
+.tag{display:inline-block;background:var(--honey);padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700}
+footer{text-align:center;font-size:.85rem;opacity:.7;padding:18px}
+@media (max-width:600px){.hero{grid-template-columns:1fr}.art{max-width:240px;margin:auto}.feat{grid-template-columns:1fr}header{padding:10px 14px}.pg{padding:0 14px 30px}}
+</style></head><body>
+<header><div class="logo">Crumb <span>&amp;</span> Co.</div>
+<nav aria-label="Crumb and Co. pages"><button data-p="home" aria-current="page">Home</button><button data-p="menu">Menu</button><button data-p="visit">Visit</button><button class="basket" data-p="visit">Pre-order (<span id="n">0</span>)</button></nav></header>
+
+<main>
+<section class="pg on" id="home">
+<div class="hero"><div><span class="tag">Baked fresh from 6am</span><h1>Good things are baking.</h1><p>Sourdough, pastries and slow-baked treats from your neighbourhood bakery. Order ahead and skip the queue.</p><button class="btn" data-p="menu">See the menu</button><button class="btn alt" data-p="visit">Visit us</button></div><div class="art" role="img" aria-label="A golden loaf of bread"></div></div>
+<h2>Today's favourites</h2>
+<div class="feat"><div class="fc"><b>Country sourdough</b><p>Crackling crust, soft crumb. $9</p></div><div class="fc"><b>Cinnamon scroll</b><p>Still warm at 8am. $5.50</p></div><div class="fc"><b>Custard tart</b><p>Flaky, wobbly, perfect. $5</p></div></div>
+<div class="hours"><b>Open today</b><p>Tue to Sat 6am to 3pm &middot; Sun 7am to 1pm</p></div>
+</section>
+
+<section class="pg" id="menu"><h2>Menu</h2><p>Add items to your pre-order and collect in store.</p><div id="list"></div></section>
+
+<section class="pg" id="visit"><h2>Your pre-order</h2>
+<ul class="cart" id="cart"></ul><div class="total"><span>Total</span><span id="tot">$0.00</span></div>
+<label>Name<input id="nm" autocomplete="name"></label>
+<label>Pickup time<select id="tm"><option>7:00am</option><option>8:00am</option><option>9:00am</option><option>11:00am</option><option>1:00pm</option></select></label>
+<button class="btn" id="go">Send pre-order</button><p id="msg" role="status"></p>
+<h2>Find us</h2><p>12 Wattle Street, Sampletown<br>Open Tue to Sat 6am to 3pm, Sun 7am to 1pm</p>
+</section>
+</main>
+<footer>Concept demo for Willow Vale Media. Crumb &amp; Co. is not a real business.</footer>
+
+<script>
+var MENU=[["Country sourdough","Long-ferment loaf",9],["Seeded rye","Dense and nutty",9.5],["Cinnamon scroll","Cream cheese glaze",5.5],["Almond croissant","Twice-baked",6],["Custard tart","Vanilla bean",5],["Sausage roll","Fennel and sage",6.5]];
+var cart={},$=function(i){return document.getElementById(i)};
+function show(p){document.querySelectorAll(".pg").forEach(function(s){s.classList.toggle("on",s.id===p)});
+ document.querySelectorAll("nav button:not(.basket)").forEach(function(b){b.toggleAttribute("aria-current",b.dataset.p===p);if(b.dataset.p===p)b.setAttribute("aria-current","page")});scrollTo(0,0)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b)show(b.dataset.p)});
+$("list").innerHTML=MENU.map(function(m,i){return '<div class="item"><div><b>'+m[0]+'</b><small>'+m[1]+'</small></div><span class="p">$'+m[2].toFixed(2)+'</span><button data-add="'+i+'" aria-label="Add '+m[0]+'">Add</button></div>'}).join("");
+$("list").addEventListener("click",function(e){var i=e.target.dataset.add;if(i!==undefined){cart[i]=(cart[i]||0)+1;draw()}});
+$("cart").addEventListener("click",function(e){var i=e.target.dataset.rm;if(i!==undefined){if(--cart[i]<=0)delete cart[i];draw()}});
+function draw(){var n=0,t=0,h="";Object.keys(cart).forEach(function(i){n+=cart[i];t+=cart[i]*MENU[i][2];h+='<li><span>'+cart[i]+' &times; '+MENU[i][0]+'</span><span>$'+(cart[i]*MENU[i][2]).toFixed(2)+' <button data-rm="'+i+'" aria-label="Remove one '+MENU[i][0]+'" style="border:0;background:none;cursor:pointer;color:#C8793A;font-weight:700">&minus;</button></span></li>'});
+ $("cart").innerHTML=h||"<li>Your basket is empty. Add something from the menu.</li>";$("n").textContent=n;$("tot").textContent="$"+t.toFixed(2);$("msg").textContent=""}
+$("go").addEventListener("click",function(){var n=Object.keys(cart).length;$("msg").textContent=!n?"Add something to your basket first.":!$("nm").value.trim()?"Please add your name.":"Demo only: no order was sent. On a real site this would go to the bakery for "+$("tm").value+"."});
+draw();
+</script></body></html>
