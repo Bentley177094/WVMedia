@@ -53,10 +53,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const f = new FormData(form);
       const d = { name: f.get('name'), email: f.get('email'), business: f.get('business'), package: chosen(),
         services: f.getAll('service').join(', '), message: f.get('message') };
-      if (!cfg.formEndpoint) { done(d, true); location.href = mailtoFor(d); return; }
+      if (f.get('website')) { form.reset(); showSummary(); done(d, false); return; }
+      const sb = cfg.supabaseUrl && cfg.supabaseAnonKey;
+      if (!cfg.formEndpoint && !sb) { done(d, true); location.href = mailtoFor(d); return; }
       send.disabled = true; send.textContent = 'Sending...';
       try {
-        const res = await fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+        const res = sb
+          ? await fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/enquiries', {
+              method: 'POST',
+              headers: Object.assign({ 'Content-Type': 'application/json', apikey: cfg.supabaseAnonKey, Prefer: 'return=minimal' }, cfg.supabaseAnonKey.startsWith('eyJ') ? { Authorization: 'Bearer ' + cfg.supabaseAnonKey } : {}),
+              body: JSON.stringify({ name: d.name, email: d.email, business: d.business || null, package: d.package, services: d.services || null, message: d.message || null })
+            })
+          : await fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
         if (!res.ok) throw new Error('bad status');
         form.reset(); showSummary(); done(d, false);
       } catch (e) {

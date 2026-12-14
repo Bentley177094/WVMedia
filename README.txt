@@ -20,6 +20,13 @@ ASSETS
 - It loads three.js r128 from cdnjs, so an internet connection is needed for the 3D. Without it (or without WebGL) the site still works, just without the 3D.
 - Motion is switched off for visitors who prefer reduced motion.
 
+SUPABASE (SAVING ENQUIRIES)
+ALREADY SET UP: project "willow-vale-media" (Sydney) with the enquiries table and the keys in assets/config.js. Steps below are for reference or a new project.
+1. Create a free project at supabase.com.
+2. SQL Editor: paste and run supabase/schema.sql. It creates an "enquiries" table that the website can add to but never read.
+3. Project Settings > API: copy the Project URL and the anon/publishable key into assets/config.js (supabaseUrl, supabaseAnonKey). Never use the service_role key in the site.
+4. View enquiries in Table Editor > enquiries. Spam is reduced by a hidden honeypot field.
+
 PREVIEW
 Open index.html in a web browser. No build tools are required.
 
